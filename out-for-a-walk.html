@@ -28,13 +28,18 @@ button,a{font:inherit;color:inherit}
 .cap.on{opacity:1}
 .cap small{display:block;font-size:13px;opacity:.85;letter-spacing:.08em}
 .cap span{font-size:clamp(17px,3.4vw,22px)}
-.ctl{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;z-index:3;padding:0 12px;flex-wrap:wrap}
-.ctl button{border:1px solid rgba(255,255,255,.35);background:rgba(10,14,30,.45);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ctl{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:6px;z-index:3;padding:5px;border-radius:999px;background:rgba(10,14,30,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:calc(100% - 20px)}
+.ctl button{border:0;background:transparent;border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ctl button svg{width:18px;height:18px;flex:none}
 .ctl button[aria-pressed=true]{background:var(--ink);color:var(--night)}
+.shop{position:fixed;right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 46px);z-index:3;border:1px solid rgba(255,255,255,.55);background:rgba(10,14,30,.35);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.shop:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:360px){.ctl button{padding:0 8px}.ctl button span{display:none}.ctl button.keep span{display:inline}}
 .ctl button:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.tip{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 56px);transform:translateX(-50%);z-index:3;font-size:13px;opacity:.85;pointer-events:none;white-space:nowrap;transition:opacity .8s;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.act{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 104px);transform:translateX(-50%);z-index:4;border:0;border-radius:999px;min-height:48px;padding:0 20px;cursor:pointer;font-size:15px;background:var(--ink);color:var(--night);box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.tip{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 122px);transform:translateX(-50%);z-index:3;font-size:13px;opacity:.85;pointer-events:none;white-space:nowrap;transition:opacity .8s;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.act{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 66px);transform:translateX(-50%);z-index:4;border:0;border-radius:999px;min-height:48px;padding:0 20px;cursor:pointer;font-size:15px;background:var(--ink);color:var(--night);box-shadow:0 4px 18px rgba(0,0,0,.3)}
 .act[hidden]{display:none}
+@media(max-width:700px){.act{left:auto;right:14px;transform:none;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 68px);min-height:52px;padding:0 22px}}
 .pop{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;font-size:17px;opacity:0;transition:opacity .4s,top .9s;text-shadow:0 1px 10px rgba(0,0,0,.5);white-space:nowrap}
 .pop.on{opacity:1;top:27%}
 .big{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;font-size:clamp(56px,14vw,120px);font-weight:700;opacity:0;transition:opacity .5s;text-shadow:0 0 24px rgba(255,220,160,.6)}
@@ -48,14 +53,14 @@ button,a{font:inherit;color:inherit}
 <button class="act" id="b-act" hidden></button>
 <div class="pop" id="pop"></div>
 <div class="layer out" id="stn" style="background:rgba(8,12,28,.55)"><div class="box"><h2>어디까지 갈까요?</h2><p style="margin-bottom:16px">창밖 풍경을 보면서 천천히 가요</p><div class="row" id="stn-list"></div><div class="row"><button class="btn ghost" id="stn-x">그냥 걸을래요</button></div></div></div>
-<button class="act" id="b-win" hidden style="bottom:calc(max(14px,env(safe-area-inset-bottom)) + 160px)">창문 열기</button>
-<div class="ctl" id="ctl">
-  <button id="b-auto" aria-pressed="false">천천히 자동으로 걷기</button>
-  <button id="b-sound" aria-pressed="false">소리 켜기</button>
-  <button id="b-cam">기념사진</button>
-  <button id="b-album">사진첩 0</button>
-  <button id="b-shop">쇼핑몰로 가기 →</button>
+<button class="act" id="b-win" hidden>창문 열기</button>
+<div class="ctl" id="ctl" role="toolbar" aria-label="산책 도구">
+  <button id="b-auto" aria-pressed="false" aria-label="천천히 자동으로 걷기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 20l2.5-6 2.5 2v5M8 11l3-3 3 1 2 3M11.5 14l-1.5-4"/></svg><span>자동</span></button>
+  <button id="b-cam" aria-label="기념사진 찍기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>사진</span></button>
+  <button id="b-album" class="keep" aria-label="사진첩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg><span id="alb-n">0</span></button>
+  <button id="b-sound" aria-pressed="false" aria-label="소리 켜기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h3l5-4v12l-5-4H4z"/><path d="M16 9.5a3.5 3.5 0 010 5M18.5 7a7 7 0 010 10"/></svg><span>소리</span></button>
 </div>
+<button class="shop" id="b-shop">쇼핑몰로 가기 →</button>
 
 <style>
 .layer{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:linear-gradient(#0b1022cc,#1f2747ee);transition:opacity .8s}
@@ -68,6 +73,9 @@ button,a{font:inherit;color:inherit}
 .btn{border:0;border-radius:999px;min-height:50px;padding:0 22px;cursor:pointer;font-size:16px;background:var(--ink);color:var(--night);text-decoration:none;display:inline-flex;align-items:center}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.4)}
 .fine{font-size:13px;opacity:.6;margin-top:20px}
+.ph{margin:0;display:grid;gap:8px}
+.ph img{width:100%;border-radius:8px;image-rendering:pixelated;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto;display:block}
+.ph .btn{min-height:40px;font-size:14px;justify-content:center}
 .shot img{width:100%;image-rendering:pixelated;border-radius:8px;margin-bottom:12px;display:block}
 </style>
 <div class="layer" id="intro">
@@ -90,7 +98,7 @@ button,a{font:inherit;color:inherit}
     <h2>사진첩</h2>
     <div id="alb" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:14px"></div>
     <div class="row"><button class="btn" id="alb-close">다시 걷기</button></div>
-    <div class="fine">사진을 길게 누르거나 우클릭해서 저장해 보세요</div>
+    <div class="fine">'저장'을 누르거나 사진을 길게 눌러 저장해 보세요</div>
   </div>
 </div>
 <div id="flash" style="position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9;transition:opacity .5s"></div>
@@ -156,7 +164,7 @@ function resize(){
   const a=innerWidth/innerHeight;
   if(a>=1){H=144;W=Math.round(H*a)}else{W=150;H=Math.round(W/a)}
   cv.width=W;cv.height=H;g.imageSmoothingEnabled=false;
-  GY=a>=1?H-26:Math.round(H*.78);HZ=GY-34;SC=innerWidth/W;
+  GY=a>=1?H-34:Math.round(H*.6);HZ=GY-34;SC=innerWidth/W;
   stars=Array.from({length:Math.round(W*HZ/180)},(_,i)=>({x:hash(i)*W|0,y:hash(i+99)*HZ*.85|0,p:hash(i+7)*6}));
   flakes=Array.from({length:Math.round(W*H/220)},()=>({x:Math.random()*W,y:Math.random()*H,v:.15+Math.random()*.35,d:Math.random()*6}));
 }
@@ -533,7 +541,7 @@ function crunch(){snowStep(.16,false)}
 function tone(f,t0,d,v=.08,type='triangle'){if(!sound||!ac)return;const o=ac.createOscillator(),gg=ac.createGain();o.type=type;o.frequency.value=f;gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(v,t0+.02);gg.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(gg);gg.connect(ac.destination);o.start(t0);o.stop(t0+d+.05)}
 function pop(){if(!sound||!ac)return;const n=ac.currentTime;const s=ac.createBufferSource();s.buffer=noiseBuf;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;const gg=ac.createGain();gg.gain.setValueAtTime(.25,n);gg.gain.exponentialRampToValueAtTime(.001,n+.5);s.connect(f);f.connect(gg);gg.connect(ac.destination);s.start(n,Math.random());s.stop(n+.55)}
 function setSound(on){
-  sound=on;$('b-sound').setAttribute('aria-pressed',on);$('b-sound').textContent=on?'소리 끄기':'소리 켜기';
+  sound=on;$('b-sound').setAttribute('aria-pressed',on);$('b-sound').setAttribute('aria-label',on?'소리 끄기':'소리 켜기');
   if(on){try{audio();ac.resume()}catch(e){sound=false}}else if(ac){wind.gain.setTargetAtTime(0,ac.currentTime,.2);waves.gain.setTargetAtTime(0,ac.currentTime,.2)}
 }
 
@@ -623,26 +631,34 @@ $('b-auto').onclick=()=>{auto=!auto;$('b-auto').setAttribute('aria-pressed',auto
 $('b-sound').onclick=()=>setSound(!sound);
 $('b-act').onclick=()=>interact();
 function tipOff(){$('tip').style.opacity=0}
-/* ---------- bridge to aeritual.com (the page that shows this game on top of the shop) ---------- */
 const inFrame=window.parent!==window;
-function toShop(){
-  if(inFrame){try{window.parent.postMessage({type:'aofw-close'},'*')}catch(e){}}
-  else location.href='https://aeritual.com/';
-}
-$('b-shop').onclick=toShop;$('go-shop').onclick=toShop;
+function toShop(){if(inFrame){try{window.parent.postMessage({type:'aofw-close'},'*')}catch(e){}}else location.href='https://aeritual.com/'}
+$('b-shop').onclick=toShop;if($('go-shop'))$('go-shop').onclick=toShop;
 if(inFrame){try{window.parent.postMessage({type:'aofw-ready'},'*')}catch(e){}}
 function begin(s){$('intro').classList.add('out');started=true;if(s)setSound(true);$('tip').textContent=matchMedia('(pointer:coarse)').matches?'화면을 누르고 있으면 걸어요 · 왼쪽 끝을 누르면 뒤로':'← → 로 걷기 · 스페이스로 폴짝'}
 $('go').onclick=()=>begin(false);$('go-s').onclick=()=>begin(true);
 function place(){const z=zone(px);return newYear?'새해 언덕':{city:'도시',sea:'바닷가',snow:'설원',forest:'숲'}[z]}
 $('b-cam').onclick=()=>{
-  const k=4,o=document.createElement('canvas');o.width=W*k;o.height=H*k;const c=o.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(cv,0,0,o.width,o.height);
-  c.fillStyle='rgba(255,255,255,.92)';c.font=`700 ${6*k}px "Courier Prime",monospace`;c.fillText($('clock').textContent+' · '+place(),6*k,H*k-8*k);
-  c.font=`400 ${5*k}px "Courier Prime",monospace`;c.fillText('out for a walk · aeritual',6*k,H*k-3*k);
-  album.push(o.toDataURL('image/jpeg',.9));$('b-album').textContent='사진첩 '+album.length;
+  const k=4,ch=Math.min(H,GY+22),o=document.createElement('canvas');o.width=W*k;o.height=ch*k;const c=o.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(cv,0,0,W,ch,0,0,o.width,o.height);
+  c.fillStyle='rgba(40,48,72,.85)';c.font=`700 ${6*k}px "Courier Prime",monospace`;c.fillText($('clock').textContent+' · '+place(),6*k,ch*k-10*k);
+  c.font=`400 ${5*k}px "Courier Prime",monospace`;c.fillText('out for a walk · aeritual',6*k,ch*k-4*k);
+  album.push(o.toDataURL('image/jpeg',.9));$('alb-n').textContent=album.length;
   const f=$('flash');f.style.transition='none';f.style.opacity=.85;requestAnimationFrame(()=>{f.style.transition='opacity .5s';f.style.opacity=0});
   if(ac&&sound){const t=ac.currentTime;tone(1800,t,.05,.05,'square');tone(1200,t+.06,.05,.04,'square')}pop('찰칵, '+place()+'에서 한 장');
 };
-$('b-album').onclick=()=>{$('alb').innerHTML=album.length?album.map((u,i)=>`<img src="${u}" alt="기념사진 ${i+1}" style="width:100%;border-radius:8px;image-rendering:pixelated">`).join(''):'<p>아직 찍은 사진이 없어요</p>';$('end').classList.remove('out')};
+$('b-album').onclick=()=>{
+  $('alb').innerHTML=album.length?album.map((u,i)=>`<figure class="ph"><img src="${u}" alt="기념사진 ${i+1}"><button class="btn sv" data-i="${i}">저장</button></figure>`).slice().reverse().join(''):'<p>아직 찍은 사진이 없어요</p>';
+  $('end').classList.remove('out');
+};
+async function savePhoto(i){
+  const url=album[i],name=`out-for-a-walk_${String(i+1).padStart(2,'0')}.jpg`;
+  try{
+    const blob=await (await fetch(url)).blob(),file=new File([blob],name,{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'OUT FOR A WALK'});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  }catch(e){if(e&&e.name==='AbortError')return;pop('사진을 길게 눌러 저장해 보세요')}
+}
+$('alb').addEventListener('click',e=>{const b=e.target.closest('.sv');if(b)savePhoto(+b.dataset.i)});
 $('alb-close').onclick=()=>$('end').classList.add('out');
 addEventListener('resize',resize);
 resize();setupWalk();requestAnimationFrame(frame);
