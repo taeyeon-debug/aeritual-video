@@ -32,7 +32,7 @@ button,a{font:inherit;color:inherit}
 .ctl button{border:0;background:transparent;border-radius:999px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .ctl button svg{width:18px;height:18px;flex:none}
 .ctl button[aria-pressed=true]{background:var(--ink);color:var(--night)}
-.shop{position:fixed;right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 46px);z-index:3;border:1px solid rgba(255,255,255,.55);background:rgba(10,14,30,.35);color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;font-size:13px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.shop{position:fixed;right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 46px);z-index:3;border:1.5px solid rgba(255,255,255,.9);background:rgba(10,14,30,.5);color:#fff;border-radius:999px;min-height:38px;padding:0 16px;font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .shop:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:360px){.ctl button{padding:0 8px}.ctl button span{display:none}.ctl button.keep span{display:inline}}
 .ctl button:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
@@ -106,6 +106,7 @@ button,a{font:inherit;color:inherit}
     <h1>OUT FOR A WALK</h1>
     <h2>홈페이지가 잠시 산책을 나갔어요</h2>
     <p>Our website is out for a walk. 목표도, 실패도, 제한 시간도 없어요. 고양이를 쓰다듬고, 따뜻한 음료를 뽑고, 바닷가에서 물수제비를 뜨고, 벤치에 앉아 바람 소리를 들어요.</p>
+    <p style="margin-top:10px;font-weight:700">길 끝 언덕에 닿으면, 2027년의 첫 불꽃이 올라가요.</p>
     <div class="row">
       <button class="btn" id="go">산책 나가기</button>
       <button class="btn ghost" id="go-s">소리 켜고 나가기</button>
@@ -113,7 +114,7 @@ button,a{font:inherit;color:inherit}
     <div class="row" style="margin-top:10px">
       <button class="btn ghost" id="go-shop" style="min-height:44px;font-size:14px;border-color:transparent;text-decoration:underline">산책은 다음에, 쇼핑몰 바로 가기</button>
     </div>
-    <div class="fine">PC는 ← → 걷기 · 스페이스 폴짝 · ↓ 살펴보기 · 휴대폰은 누르고 있으면 걷고 톡 치면 폴짝<br>12월 28일부터 1월 3일까지만 열려요</div>
+    <div class="fine">PC는 ← → 걷기 · 스페이스 폴짝 · ↓ 살펴보기 · 휴대폰은 누르고 있으면 걷고 톡 치면 폴짝<br>12월 28일부터 1월 1일까지만 열려요</div>
   </div>
 </div>
 <div class="layer out" id="end">
@@ -136,11 +137,11 @@ g.imageSmoothingEnabled=false;
 const WL=3400,SPEED=46; // px per second at internal scale
 const Z=[{n:'city',a:0,b:900},{n:'sea',a:900,b:1650},{n:'snow',a:1650,b:2450},{n:'forest',a:2450,b:WL}];
 const CAPS=[
-  {x:40,s:'16:00 · 도시',t:'매일 지나던 출퇴근길, 오늘은 서두르지 않아도 돼요'},
-  {x:930,s:'18:10 · 바다',t:'파도는 같은 자리를 몇 번이고 다시 지워요'},
-  {x:1690,s:'20:40 · 설원',t:'발자국은 눈이 다시 덮어 줘요'},
-  {x:2490,s:'22:50 · 숲',t:'숨을 크게 한 번 쉬어요'},
-  {x:3180,s:'23:58 · 언덕',t:'곧 2027년이에요'}
+  {x:40,s:'16:00 · 도시 · 자정까지 8시간',t:'매일 지나던 출퇴근길, 오늘은 서두르지 않아도 돼요'},
+  {x:930,s:'18:10 · 바다 · 자정까지 6시간',t:'파도는 같은 자리를 몇 번이고 다시 지워요'},
+  {x:1690,s:'20:40 · 설원 · 자정까지 3시간',t:'발자국은 눈이 다시 덮어 줘요'},
+  {x:2490,s:'22:50 · 숲 · 자정까지 1시간',t:'숨을 크게 한 번 쉬어요'},
+  {x:3180,s:'23:58 · 언덕',t:'조금만 더, 곧 2027년이에요'}
 ];
 const PAL={ // skyTop, skyBot, far, mid, ground, dark, night
   city:  ['#c3c9d4','#ece3dc','#aab3c1','#6f7b8e','#eef1f3','#2a3140',0],
