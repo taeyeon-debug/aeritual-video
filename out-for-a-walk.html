@@ -208,12 +208,18 @@ const POSES=[
 function walker(px,py,pose,dir){
   const X=(x,w)=>dir>0?px+x:px+20-x-w;
   const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X(x,w),py+y,w,h)};
-  for(const [x,y,w,h] of BODY)r(x,y,w,h,'#1b1f2b');
+  for(const [x,y,w,h] of BODY)r(x,y,w,h,y>=10?'#3f6b4e':'#1b1f2b'); // hair dark · top green
   r(10,4,3,3,'#d9b49a');r(14,5,1,1,'#d9b49a');      // face
   r(7,7,6,1,'#c8342a');r(8,8,3,1,'#c8342a');r(7,9,2,3,'#a52a22'); // red scarf
   const p=POSES[pose];
-  for(const [x,y,w,h] of p.arm)r(x,y,w,h,'#262c3b');
-  for(const [x,y,w,h] of p.leg)r(x,y,w,h,y>=20?'#5d4030':'#2e3547');
+  for(const [x,y,w,h] of p.arm)r(x,y,w,h,'#335a41');
+  for(const [x,y,w,h] of p.leg){ // black pants + chestnut UGG boots
+    r(x,y,w,h,'#141519');
+    const b=(pose===6&&x>=15)?y:Math.max(y,19);
+    if(y+h>b)r(x,b,w,y+h-b,'#b98552');
+    if(y>=20&&h<=2)r(x,y+h-1,w,1,'#7a5434');
+    if(b===19&&y<19)r(x,19,w,1,'#d9bf98');
+  }
 }
 function dog(px,py,f,dir,sit){
   const X=(x,w)=>dir>0?px+x:px+16-x-w,c='#f2ead8',sh='#cdbd9c',ink='#2a2420';
